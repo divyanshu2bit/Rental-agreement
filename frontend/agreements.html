@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub - Agreements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><div class="brand-icon">R</div><span>RentalHub</span></div>
+        <p class="menu-heading">MENU</p>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="tenants.html" class="nav-link">Tenants</a>
+            <a href="agreements.html" class="nav-link active">Agreements</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="user-profile"><div class="user-avatar">P</div><div><strong>Admin</strong><small>Administrator</small></div></div>
+            <a href="index.html" class="logout-link">Logout</a>
+        </div>
+    </aside>
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div><h2>Agreement Management</h2><p>Manage rental agreements and track their status.</p></div>
+            <div class="header-right"><span class="header-date" id="currentDate"></span><div class="header-avatar">P</div></div>
+        </header>
+        <section class="stats-grid agreement-stats-grid">
+            <div class="stat-card"><div class="stat-top"><span>Total Agreements</span><div class="stat-icon blue">📄</div></div><h2 id="totalAgreements">0</h2></div>
+            <div class="stat-card"><div class="stat-top"><span>Active Agreements</span><div class="stat-icon green">✓</div></div><h2 id="activeAgreements">0</h2></div>
+            <div class="stat-card"><div class="stat-top"><span>Expired Agreements</span><div class="stat-icon orange">⌛</div></div><h2 id="expiredAgreements">0</h2></div>
+        </section>
+        <section class="table-section">
+            <div class="section-heading">
+                <div><h2>Rental Agreements</h2><p>View and manage all rental agreements.</p></div>
+                <button type="button" class="primary-btn" id="printAllAgreements">Print Agreements</button>
+            </div>
+            <div class="property-toolbar-actions">
+                <input type="text" id="agreementSearch" class="property-search" placeholder="Search tenant or property...">
+                <button type="button" class="primary-btn" id="openAgreementForm">+ Add Agreement</button>
+            </div>
+            <div class="tenant-table-wrapper">
+                <table class="tenant-table">
+                    <thead><tr><th>Tenant</th><th>Property</th><th>Monthly Rent</th><th>Deposit</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="agreementTableBody"></tbody>
+                </table>
+                <p id="emptyAgreements" class="empty-message">No agreements found. Add your first agreement.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="agreementModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><h2 id="agreementModalTitle">Add Agreement</h2><p>Enter the rental agreement details.</p></div>
+            <button type="button" class="modal-close" id="closeAgreementForm">&times;</button>
+        </div>
+        <form id="agreementForm">
+            <input type="hidden" id="agreementId">
+            <div class="property-form-grid">
+                <div class="form-group"><label for="agreementTenant">Select Tenant *</label><select id="agreementTenant" required><option value="">Select Tenant</option></select></div>
+                <div class="form-group"><label for="agreementProperty">Select Property *</label><select id="agreementProperty" required><option value="">Select Property</option></select></div>
+                <div class="form-group"><label for="agreementRent">Monthly Rent (₹) *</label><input type="number" id="agreementRent" min="1" required></div>
+                <div class="form-group"><label for="agreementDeposit">Security Deposit (₹) *</label><input type="number" id="agreementDeposit" min="0" required></div>
+                <div class="form-group"><label for="agreementStartDate">Start Date *</label><input type="date" id="agreementStartDate" required></div>
+                <div class="form-group"><label for="agreementEndDate">End Date *</label><input type="date" id="agreementEndDate" required></div>
+                <div class="form-group"><label for="agreementStatus">Status *</label><select id="agreementStatus" required><option value="Active">Active</option><option value="Pending">Pending</option><option value="Expired">Expired</option></select></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelAgreementForm">Cancel</button>
+                <button type="submit" class="primary-btn">Save Agreement</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script type="module" src="/src/pages/agreements.js"></script>
+</body>
+</html>

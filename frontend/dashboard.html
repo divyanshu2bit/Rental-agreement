@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><div class="brand-icon">R</div><span>RentalHub</span></div>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link active"><span>▦</span> Dashboard</a>
+            <a href="properties.html" class="nav-link"><span>⌂</span> Properties</a>
+            <a href="tenants.html" class="nav-link"><span>♙</span> Tenants</a>
+            <a href="agreements.html" class="nav-link"><span>▤</span> Agreements</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="user-profile"><div class="user-avatar">PO</div><div><strong>Property Owner</strong><small>Administrator</small></div></div>
+            <a href="index.html" class="logout-link">↪ Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div><h1>Dashboard</h1><p>Welcome back! Here's your rental overview.</p></div>
+            <div class="header-right"><div class="header-date" id="currentDate"></div><div class="header-avatar">PO</div></div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card"><div class="stat-top"><span>Total Properties</span><div class="stat-icon blue">⌂</div></div><h2 id="propertyCount">0</h2><p>Registered properties</p></div>
+            <div class="stat-card"><div class="stat-top"><span>Total Tenants</span><div class="stat-icon purple">♙</div></div><h2 id="tenantCount">0</h2><p>Registered tenants</p></div>
+            <div class="stat-card"><div class="stat-top"><span>Active Agreements</span><div class="stat-icon green">▤</div></div><h2 id="agreementCount">0</h2><p>Currently active</p></div>
+            <div class="stat-card"><div class="stat-top"><span>Expiring Soon</span><div class="stat-icon orange">◷</div></div><h2 id="expiringCount">0</h2><p>Within 30 days</p></div>
+        </section>
+
+        <section class="quick-section">
+            <div class="section-heading"><div><h2>Quick Actions</h2><p>Manage your rental operations easily.</p></div></div>
+            <div class="quick-grid">
+                <a href="properties.html" class="quick-card"><div class="quick-icon blue">+</div><div><h3>Add Property</h3><p>Register a new property</p></div></a>
+                <a href="tenants.html" class="quick-card"><div class="quick-icon purple">+</div><div><h3>Add Tenant</h3><p>Register a new tenant</p></div></a>
+                <a href="agreements.html" class="quick-card"><div class="quick-icon green">+</div><div><h3>New Agreement</h3><p>Create a rental agreement</p></div></a>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="section-heading"><div><h2>Recent Agreements</h2><p>Overview of your latest rental agreements.</p></div><a href="agreements.html" class="view-all">View All →</a></div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Tenant Name</th><th>Property</th><th>Monthly Rent</th><th>Start Date</th><th>End Date</th><th>Status</th></tr></thead>
+                    <tbody id="recentAgreementsBody"></tbody>
+                </table>
+                <p id="dashboardNoAgreements" class="empty-message">No agreements have been added yet.</p>
+            </div>
+        </section>
+
+        <section class="expiration-section">
+            <div class="section-heading"><div><h2>Upcoming Expirations</h2><p>Agreements ending within the next 30 days.</p></div></div>
+            <div id="upcomingExpirations"></div>
+        </section>
+        <footer class="dashboard-footer">© 2026 RentalHub. All rights reserved.</footer>
+    </main>
+</div>
+<script type="module" src="/src/pages/dashboard.js"></script>
+</body>
+</html>
